@@ -31,6 +31,16 @@ HISTORICAL_STATS_PATH = (
     DATA_DIR / "historical_team_stats.csv"
 )
 
+# %% Live Dataset Paths
+
+LIVE_REPLAY_DATA_PATH = (
+    DATA_DIR / "historical_replay_live.parquet"
+)
+
+LIVE_HISTORICAL_STATS_PATH = (
+    DATA_DIR / "historical_team_stats_live.csv"
+)
+
 TEAM_DATA_PATH = (
     DATA_DIR / "team_data.csv"
 )

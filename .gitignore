@@ -45,3 +45,7 @@ data/*.csv
 !data/historical_replay_2026.parquet
 !data/historical_team_stats.csv
 !data/team_data.csv
+
+# Automatically updated NFL datasets
+!data/historical_replay_live.parquet
+!data/historical_team_stats_live.csv

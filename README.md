@@ -47,7 +47,9 @@ Configure a hypothetical game situation and obtain estimated run and pass probab
 
 ### 2. Historical Game Replay
 
-Replay eligible run and pass plays from the frozen 2026 test dataset, one play at a time.
+Replay eligible run and pass plays from completed NFL games,
+one play at a time. The replay dataset is automatically extended
+through a daily data pipeline as new games become available.
 
 - Select a week, matchup, and play.
 - View the pre-play scoreboard, possession, game clock, and field position.
@@ -80,6 +82,49 @@ The test features contain no missing values. The test target distribution is 16,
 The data split is chronological rather than random. Historical team features for each game use information from earlier games only. The test dataset is frozen at the specified cutoff to make the reported evaluation reproducible.
 
 See [data/README.md](data/README.md) for the dataset descriptions, licensing information, and attribution.
+
+## Automated Data Pipeline
+
+The dashboard uses an automated data pipeline powered by
+GitHub Actions to incorporate newly completed NFL games.
+
+The pipeline runs daily at 16:17 UTC and can also be
+triggered manually.
+
+Each update performs the following steps:
+
+1. Download the latest eligible play-by-play data from nflverse.
+2. Apply the existing feature engineering pipeline.
+3. Calculate updated historical team tendencies.
+4. Extend the historical game replay dataset.
+5. Validate data integrity and prevent duplicate plays.
+6. Run the automated pytest test suite.
+7. Verify that the original evaluation datasets and trained
+   models remain unchanged.
+8. Commit and publish updated datasets when changes are detected.
+
+The deployed Streamlit dashboard automatically uses the
+updated datasets when available.
+
+### Frozen Evaluation vs. Live Data
+
+The original independent evaluation remains fixed at
+December 21, 2026, ensuring reproducibility of the reported
+model performance.
+
+Newly completed games are incorporated into separate live
+datasets without modifying the original test dataset or
+retraining the models.
+
+Data availability depends on the upstream nflverse
+publication schedule. The dashboard does not provide
+real-time in-game predictions.
+
+### Manual Data Update
+
+The live datasets can also be updated locally:
+
+    python update_replay.py
 
 ## Target Definition
 
@@ -286,7 +331,7 @@ nfl-run-pass-predictor/
 ├── replay.py                      # Historical replay dashboard
 ├── performance.py                 # Performance dashboard
 ├── compress_models.py             # Model compression verification
-├── data/                          # Frozen datasets and attribution
+├── data/                          # Frozen and live datasets, attribution
 ├── models/                        # Trained model artifacts
 ├── figures/                       # Documentation images
 ├── tests/                         # Automated tests
@@ -294,17 +339,20 @@ nfl-run-pass-predictor/
 ├── requirements-dev.txt           # Development dependencies
 ├── pytest.ini
 └── README.md
-```
+├── .github/
+│   └── workflows/
+│       └── update_replay.yml      # Automated daily data updates
+├── update_replay.py               # Data update and validation pipeline
 
 ## Installation
 
 The application was tested with Python 3.12.16 on macOS.
 
-1. Clone or download this repository. If cloning, copy the HTTPS URL from the GitHub **Code** menu and substitute it for `https://github.com/atrain12/nfl-run-pass-prediction.git`.
+1. Clone or download this repository. If cloning, copy the HTTPS URL from the GitHub **Code** menu and substitute it for `https://github.com/atrain12/nfl-run-pass-predictor.git`.
 
    ```bash
-   git clone https://github.com/atrain12/nfl-run-pass-prediction.git
-   cd nfl-run-pass-prediction
+   git clone https://github.com/atrain12/nfl-run-pass-predictor.git
+   cd nfl-run-pass-predictor
    ```
 
 2. Create and activate a virtual environment.

@@ -12,7 +12,8 @@ from replay import render_replay
 from performance import render_performance
 from config import (
     TEAM_DATA_PATH,
-    HISTORICAL_STATS_PATH
+    HISTORICAL_STATS_PATH,
+    LIVE_HISTORICAL_STATS_PATH
 )
 from team_badges import team_badge
 
@@ -318,17 +319,24 @@ with st.expander("In-Game Statistics"):
 
 # %% Historical Features
 
-import pandas as pd
-from pathlib import Path
-
 @st.cache_data
-def load_historical_stats():
-
-    return pd.read_csv(
-        HISTORICAL_STATS_PATH
-    )
+def read_historical_stats(path, modified_at):
 
     return pd.read_csv(path)
+
+
+def load_historical_stats():
+
+    path = (
+        LIVE_HISTORICAL_STATS_PATH
+        if LIVE_HISTORICAL_STATS_PATH.exists()
+        else HISTORICAL_STATS_PATH
+    )
+
+    return read_historical_stats(
+        path,
+        path.stat().st_mtime_ns
+    )
 
 
 historical_stats = load_historical_stats()

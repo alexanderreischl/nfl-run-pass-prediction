@@ -22,15 +22,28 @@ from team_badges import team_badge
 
 from config import (
     REPLAY_DATA_PATH,
+    LIVE_REPLAY_DATA_PATH,
     TEAM_DATA_PATH
 )
 
 
 @st.cache_data
+def read_replay_data(path, modified_at):
+
+    return pd.read_parquet(path)
+
+
 def load_replay_data():
 
-    return pd.read_parquet(
-        REPLAY_DATA_PATH
+    path = (
+        LIVE_REPLAY_DATA_PATH
+        if LIVE_REPLAY_DATA_PATH.exists()
+        else REPLAY_DATA_PATH
+    )
+
+    return read_replay_data(
+        path,
+        path.stat().st_mtime_ns
     )
 
 
@@ -399,16 +412,47 @@ def render_scoreboard(play):
 
 # %% Replay Dashboard
 
+# %% Replay Dashboard
+
 def render_replay():
 
     st.title("Historical Game Replay")
 
     replay_df = load_replay_data()
 
-    # Game selection
+    # Dataset information
+
+    latest_date = pd.to_datetime(
+        replay_df["game_date"]
+    ).max().strftime("%Y-%m-%d")
+
+    st.caption(
+        f"{replay_df['game_id'].nunique():,} games | "
+        f"{len(replay_df):,} plays | "
+        f"Data through {latest_date}"
+    )
+
+    # Season selection
+
+    seasons = sorted(
+        replay_df["game_id"].str[:4].unique(),
+        reverse=True
+    )
+
+    selected_season = st.sidebar.selectbox(
+        "NFL Season",
+        seasons
+    )
+
+    season_data = replay_df[
+        replay_df["game_id"].str[:4] == selected_season
+    ]
+
+    # Week selection
 
     weeks = sorted(
-        replay_df["week"].unique()
+        season_data["week"].unique(),
+        reverse=True
     )
 
     selected_week = st.sidebar.selectbox(
@@ -416,9 +460,11 @@ def render_replay():
         weeks
     )
 
-    week_data = replay_df[
-        replay_df["week"] == selected_week
+    week_data = season_data[
+        season_data["week"] == selected_week
     ]
+
+    # Game selection
 
     games = sorted(
         week_data["game_id"].unique()

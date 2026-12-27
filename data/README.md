@@ -39,3 +39,19 @@ software license.
 
 This is an independent educational and research project.
 It is not affiliated with or endorsed by the NFL or its teams.
+
+## Automatically Updated Datasets
+
+| File | Description |
+|---|---|
+| `historical_replay_live.parquet` | Extended replay dataset including newly completed NFL games |
+| `historical_team_stats_live.csv` | Updated historical and situational team tendencies |
+
+These datasets are automatically updated through GitHub Actions.
+
+They are derived from nflverse data using the existing
+feature engineering pipeline and are subject to the same
+data attribution requirements.
+
+The original evaluation datasets remain frozen and are
+not overwritten by the automated update process.
