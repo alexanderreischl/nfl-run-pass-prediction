@@ -348,10 +348,10 @@ nfl-run-pass-predictor/
 
 The application was tested with Python 3.12.16 on macOS.
 
-1. Clone or download this repository. If cloning, copy the HTTPS URL from the GitHub **Code** menu and substitute it for `https://github.com/atrain12/nfl-run-pass-predictor.git`.
+1. Clone or download this repository. If cloning, copy the HTTPS URL from the GitHub **Code** menu and substitute it for `https://github.com/alexanderreischl/nfl-run-pass-prediction.git`.
 
    ```bash
-   git clone https://github.com/atrain12/nfl-run-pass-predictor.git
+   git clone https://github.com/alexanderreischl/nfl-run-pass-prediction.git
    cd nfl-run-pass-predictor
    ```
 
